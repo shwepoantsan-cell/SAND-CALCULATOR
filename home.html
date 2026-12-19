@@ -1,0 +1,177 @@
+
+
+<!DOCTYPE html>
+
+<html lang="my">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sand Calculator</title>
+
+<style>
+
+body {
+
+  font-family: Arial, sans-serif;
+
+  background: #f2f4f7;
+
+  padding: 20px;
+
+}
+
+.box {
+
+  max-width: 420px;
+
+  margin: auto;
+
+  background: white;
+
+  padding: 20px;
+
+  border-radius: 12px;
+
+}
+
+h2 { text-align: center; color: #245b9e; }
+
+label { display: block; margin-top: 15px; }
+
+input {
+
+  width: 100%;
+
+  padding: 12px;
+
+  margin-top: 6px;
+
+  box-sizing: border-box;
+
+  font-size: 17px;
+
+}
+
+button {
+
+  width: 100%;
+
+  padding: 14px;
+
+  margin-top: 20px;
+
+  background: #1877d2;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 8px;
+
+  font-size: 18px;
+
+}
+
+.result {
+
+  margin-top: 20px;
+
+  padding: 15px;
+
+  background: #e8f3ff;
+
+  border-radius: 8px;
+
+  font-size: 18px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>SAND CALCULATOR</h2>
+
+<label>Length (Feet)</label>
+
+<input type="number" id="l" placeholder="Length">
+
+<label>Length (Inches)</label>
+
+<input type="number" id="li" value="0">
+
+<label>Width (Feet)</label>
+
+<input type="number" id="w" placeholder="Width">
+
+<label>Width (Inches)</label>
+
+<input type="number" id="wi" value="0">
+
+<label>Height (Feet)</label>
+
+<input type="number" id="h" placeholder="Height">
+
+<label>Height (Inches)</label>
+
+<input type="number" id="hi" value="0">
+
+<button onclick="calculate()">CALCULATE</button>
+
+<div class="result" id="result">
+
+Result will appear here
+
+</div>
+
+</div>
+
+<script>
+
+function calculate() {
+
+  let l = Number(document.getElementById("l").value) +
+
+          Number(document.getElementById("li").value)/12;
+
+  let w = Number(document.getElementById("w").value) +
+
+          Number(document.getElementById("wi").value)/12;
+
+  let h = Number(document.getElementById("h").value) +
+
+          Number(document.getElementById("hi").value)/12;
+
+  if (l <= 0 || w <= 0 || h <= 0) {
+
+    alert("Please enter all dimensions");
+
+    return;
+
+  }
+
+  let cft = l * w * h;
+
+  let kyin = cft / 100;
+
+  document.getElementById("result").innerHTML =
+
+    "Volume: " + cft.toFixed(2) + " CFT<br><br>" +
+
+    "ကျင်း: " + kyin.toFixed(2);
+
+}
+
+</script>
+
+</body>
+
+</html>
